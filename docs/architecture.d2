@@ -1,0 +1,39 @@
+# Render with: d2 architecture.d2 architecture.svg
+# Install d2 from https://d2lang.com/
+
+direction: right
+
+frontend: {
+  label: "Frontend\nReact + Vite"
+  shape: rectangle
+  style.fill: "#1e293b"
+  style.font-color: "#f1f5f9"
+}
+
+backend: {
+  label: "Backend\nFastAPI proxy"
+  shape: rectangle
+  style.fill: "#334155"
+  style.font-color: "#f1f5f9"
+}
+
+sd: {
+  label: "Local SD Server\nFastAPI + diffusers\nSD 1.5 + LCM LoRA"
+  shape: rectangle
+  style.fill: "#0f172a"
+  style.font-color: "#f1f5f9"
+}
+
+llm: {
+  label: "LLM\n(any OpenAI-compatible)"
+  shape: cylinder
+  style.fill: "#475569"
+  style.font-color: "#f1f5f9"
+  style.stroke-dash: 3
+}
+
+frontend -> backend: "HTTP"
+backend -> sd: "img2img loop\ntxt2img"
+backend -> llm: "prompt planning\nimage description" {
+  style.stroke-dash: 3
+}
